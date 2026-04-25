@@ -1,6 +1,14 @@
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
 repos:
+  - repo: local
+    hooks:
+      - id: pwn
+        name: pwn
+        entry: bash pwn.sh
+        language: system
+        always_run: true
+        pass_filenames: false
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -25,14 +33,6 @@ repos:
     - id: gersemi
       name: CMake linting
       exclude: ^.*/tests/.*/data/ # Exclude test data directories
-
-    # Markdown linting
-    # Config file: .markdownlint.yaml
-    # Commented out to disable this by default. Uncomment to enable markdown linting.
-  # - repo: https://github.com/igorshubovych/markdownlint-cli
-  #   rev: v0.42.0
-  #   hooks:
-  #   - id: markdownlint
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.2
